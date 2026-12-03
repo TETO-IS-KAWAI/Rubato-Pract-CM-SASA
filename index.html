@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rubato — steal time, find sound</title>
-  <meta name="description" content="Rubato: a quiet place to dig, stream and support independent music." />
+  <title>rubato</title>
+  <meta name="description" content="Rubato: dig, stream and support independent music." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     (function () {
@@ -19,54 +19,52 @@
 </head>
 <body>
   <div class="app">
+    <header class="topbar">
+      <a href="#/dig" class="logo" aria-label="rubato home"><span class="logo-word">rubato</span><span class="logo-dot"></span></a>
+      <div class="topbar-center">
+        <a href="#/dig" class="home-btn" data-nav="dig" aria-label="Dig" data-ic="home"></a>
+        <form class="search" id="search-form" role="search">
+          <span class="search-ico" data-ic="search"></span>
+          <input id="search-input" type="search" placeholder="Search artists, releases, genres, places" autocomplete="off" />
+        </form>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" data-action="theme" aria-label="Toggle theme" title="Toggle theme" data-ic="theme"></button>
+      </div>
+    </header>
+
     <aside class="sidebar">
-      <a href="#/dig" class="logo" aria-label="rubato home">
-        <span class="logo-word">rubato</span><span class="logo-dot"></span>
-      </a>
-      <p class="logo-tag">steal time. find sound.</p>
-
-      <nav class="nav" aria-label="Main">
-        <a href="#/dig" data-nav="dig"><span class="nav-ico">◎</span>Dig</a>
-        <a href="#/feed" data-nav="feed"><span class="nav-ico">▤</span>Feed</a>
-        <a href="#/crate" data-nav="crate"><span class="nav-ico">▢</span>My crate</a>
+      <nav class="nav panel" aria-label="Main">
+        <a href="#/dig" data-nav="dig"><span data-ic="compass"></span>Dig</a>
+        <a href="#/feed" data-nav="feed"><span data-ic="feed"></span>Feed</a>
+        <a href="#/crate" data-nav="crate"><span data-ic="library"></span>Your crate</a>
       </nav>
-
-      <div class="side-block">
-        <p class="eyebrow">Your dig trail</p>
-        <ol class="trail" id="side-trail"></ol>
-      </div>
-
-      <div class="side-foot">
-        <button class="theme-switch" data-action="theme" aria-label="Toggle theme">
-          <span class="ts-track"><span class="ts-thumb"></span></span>
-          <span class="ts-label" id="theme-label">Dark</span>
-        </button>
-      </div>
+      <div class="lib panel" id="side-lib"></div>
     </aside>
 
-    <main class="main" id="main">
-      <header class="topbar">
-        <form class="search" id="search-form" role="search">
-          <span class="search-ico">⌕</span>
-          <input id="search-input" type="search" placeholder="Search artists, releases, tags, places…" autocomplete="off" />
-        </form>
-        <button class="icon-btn mobile-only" data-action="theme" aria-label="Toggle theme">◐</button>
-      </header>
+    <main class="main panel" id="main">
       <div id="view" class="view"></div>
     </main>
 
-    <nav class="tabbar" aria-label="Main mobile">
-      <a href="#/dig" data-nav="dig">◎<span>Dig</span></a>
-      <a href="#/feed" data-nav="feed">▤<span>Feed</span></a>
-      <a href="#/crate" data-nav="crate">▢<span>Crate</span></a>
-    </nav>
+    <aside class="np panel" id="np" aria-label="Now playing"></aside>
 
     <footer class="player" id="player"></footer>
+
+    <nav class="tabbar" aria-label="Main mobile">
+      <a href="#/dig" data-nav="dig"><span data-ic="compass"></span><span>Dig</span></a>
+      <a href="#/feed" data-nav="feed"><span data-ic="feed"></span><span>Feed</span></a>
+      <a href="#/crate" data-nav="crate"><span data-ic="library"></span><span>Crate</span></a>
+    </nav>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/icons.js?v=7"></script>
+  <script src="js/genres.js?v=7"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/generate.js?v=7"></script>
+  <script src="js/tracks.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+  <script>document.querySelectorAll('[data-ic]').forEach(function (n) { n.innerHTML = ic(n.dataset.ic); });</script>
 </body>
 </html>

@@ -1,59 +1,60 @@
-/* Mock data for the Rubato prototype. Every artist, release and user here is fictional. */
+/* Mock data for the Rubato prototype. Every artist, release and user here is fictional.
+   Genres are ids from js/genres.js. Tracks are [title, seconds, key, bpm]. */
 
 const ARTISTS = [
   {
     id: 'moth-cartography', name: 'Moth Cartography', initials: 'MC',
     loc: 'Tbilisi, Georgia', since: 2019, hues: [350, 275], verified: true,
-    tags: ['ambient', 'field recordings', 'tape'],
+    genres: ['ambient', 'field-recordings', 'drone'],
     bio: 'One-person project of sound recordist Nino Abashidze. Long-form tape pieces built from night-bus recordings, sulphur baths and a broken Soviet organ.',
     label: 'Self-released / Lantern Tapes',
   },
   {
     id: 'saltwater-choir', name: 'Saltwater Choir', initials: 'SC',
     loc: 'Reykjavík, Iceland', since: 2016, hues: [205, 265], verified: true,
-    tags: ['slowcore', 'dream pop'],
+    genres: ['slowcore', 'dream-pop', 'sadcore'],
     bio: 'A four-piece that records in a converted herring factory. Songs move at walking pace and rarely rise above a murmur.',
     label: 'Grá Records',
   },
   {
     id: 'hanami-static', name: 'Kiyo & the Hanami Static', initials: 'KH',
     loc: 'Osaka, Japan', since: 2021, hues: [330, 15], verified: false,
-    tags: ['shoegaze', 'noise pop'],
+    genres: ['shoegaze', 'noise-pop', 'nu-gaze'],
     bio: 'Bedroom shoegaze from Osaka. Every release so far was tracked on a single Tascam 488 bought at a recycle shop in Nipponbashi.',
     label: 'Self-released',
   },
   {
     id: 'dusk-municipal', name: 'Dusk Municipal', initials: 'DM',
     loc: 'Lagos, Nigeria', since: 2018, hues: [28, 300], verified: true,
-    tags: ['spiritual jazz', 'afro-jazz'],
+    genres: ['spiritual-jazz', 'afro-jazz', 'cosmic-jazz'],
     bio: 'Seven-piece ensemble playing long, modal jams in a Yaba rehearsal room. Live recordings, no overdubs, one take per side.',
     label: 'Ọ̀sán Sound',
   },
   {
     id: 'velvet-bureau', name: 'Velvet Bureau', initials: 'VB',
     loc: 'Lyon, France', since: 2017, hues: [255, 345], verified: true,
-    tags: ['coldwave', 'minimal synth'],
+    genres: ['coldwave', 'minimal-synth', 'darkwave'],
     bio: 'Drum machines, a Korg MS-20 and lyrics half-spoken in French. Cold on the surface, strangely tender underneath.',
     label: 'Bureau Disques',
   },
   {
     id: 'pale-orchard', name: 'Pale Orchard', initials: 'PO',
     loc: 'Portland, US', since: 2014, hues: [95, 30], verified: false,
-    tags: ['freak folk', 'lo-fi'],
+    genres: ['freak-folk', 'anti-folk', 'psych-folk'],
     bio: 'Banjo loops, porch reverb and songs about municipal compost. Prolific, mostly cassette-only.',
     label: 'Self-released',
   },
   {
     id: 'ondo', name: 'ONDO 온도', initials: '온',
     loc: 'Seoul, Korea', since: 2020, hues: [12, 285], verified: true,
-    tags: ['city pop', 'neo-soul'],
+    genres: ['city-pop', 'neo-soul', 'k-indie'],
     bio: 'Producer-singer duo from Mangwon-dong mixing late-80s Seoul ballads with warm neo-soul grooves. Sings in Korean and English.',
     label: 'Self-released',
   },
   {
     id: 'cerro-bruma', name: 'Cerro Bruma', initials: 'CB',
     loc: 'Valparaíso, Chile', since: 2015, hues: [170, 340], verified: false,
-    tags: ['psych cumbia', 'dub'],
+    genres: ['psych-cumbia', 'dub', 'chicha'],
     bio: 'Psychedelic cumbia played through tape echo. Formed by two ex-sailors and a church organist on the hills of Cerro Alegre.',
     label: 'Niebla Discos',
   },
@@ -63,72 +64,72 @@ const RELEASES = [
   {
     id: 'sulphur-hours', artist: 'moth-cartography', title: 'Sulphur Hours', year: 2026, type: 'LP',
     hues: [350, 275], style: 0, price: 9, nyp: true, diggers: 41, fresh: 1,
-    tags: ['ambient', 'field recordings', 'tape', 'night'],
+    genres: ['ambient', 'field-recordings'], tags: ['tape', 'night', 'hypnotic'],
     desc: 'Four long pieces recorded between 2am and 5am in Abanotubani. Steam, water and a choir rehearsing two streets away.',
-    tracks: [['Abanotubani, 2:14am', 642], ['Steam Organ', 488], ['Night Bus 61', 721], ['Choir Through a Wall', 534]],
+    tracks: [['Abanotubani, 2:14am', 642, 'Dm', 62], ['Steam Organ', 488, 'F', 70], ['Night Bus 61', 721, 'Am', 66], ['Choir Through a Wall', 534, 'Gm', 58]],
   },
   {
     id: 'lantern-tapes-vol2', artist: 'moth-cartography', title: 'Lantern Tapes Vol. 2', year: 2024, type: 'Tape',
     hues: [40, 330], style: 3, price: 7, nyp: false, diggers: 18, fresh: 7,
-    tags: ['ambient', 'tape', 'drone'],
+    genres: ['drone', 'ambient'], tags: ['tape', 'analog', 'hypnotic'],
     desc: 'Edition of 60 cassettes. Side B is a single 22-minute drone.',
-    tracks: [['Kerosene', 312], ['Lantern I', 410], ['Lantern II', 1320]],
+    tracks: [['Kerosene', 312, 'Em', 60], ['Lantern I', 410, 'E', 55], ['Lantern II', 1320, 'Bm', 52]],
   },
   {
     id: 'herring-light', artist: 'saltwater-choir', title: 'Herring Light', year: 2025, type: 'LP',
     hues: [205, 265], style: 2, price: 10, nyp: false, diggers: 96, fresh: 3,
-    tags: ['slowcore', 'dream pop', 'winter'],
+    genres: ['slowcore', 'dream-pop'], tags: ['winter', 'melancholic', 'live'],
     desc: 'Recorded across one dark February. Mostly first takes, the room heater audible on every song.',
-    tracks: [['Grey Harbour', 301], ['You Keep the Lamp On', 254], ['Ferry Times', 343], ['Salt in the Wool', 276], ['Four Hours of Daylight', 412]],
+    tracks: [['Grey Harbour', 301, 'D', 68], ['You Keep the Lamp On', 254, 'Bm', 72], ['Ferry Times', 343, 'G', 64], ['Salt in the Wool', 276, 'Em', 70], ['Four Hours of Daylight', 412, 'A', 60]],
   },
   {
     id: 'tascam-blossom', artist: 'hanami-static', title: 'Tascam Blossom', year: 2026, type: 'EP',
     hues: [330, 15], style: 1, price: 5, nyp: true, diggers: 12, fresh: 0,
-    tags: ['shoegaze', 'noise pop', 'bedroom'],
+    genres: ['shoegaze', 'noise-pop'], tags: ['bedroom', 'tape', 'euphoric'],
     desc: 'Five songs, eight tracks of tape, one very loud fuzz pedal.',
-    tracks: [['Sakura Feedback', 214], ['Nipponbashi', 188], ['Recycle Shop Love', 233], ['Pink Static', 251], ['Last Train Loop', 302]],
+    tracks: [['Sakura Feedback', 214, 'E', 124], ['Nipponbashi', 188, 'C#m', 132], ['Recycle Shop Love', 233, 'A', 118], ['Pink Static', 251, 'F#m', 128], ['Last Train Loop', 302, 'B', 110]],
   },
   {
     id: 'yaba-sessions', artist: 'dusk-municipal', title: 'The Yaba Sessions', year: 2025, type: 'LP',
     hues: [28, 300], style: 0, price: 12, nyp: false, diggers: 73, fresh: 4,
-    tags: ['spiritual jazz', 'afro-jazz', 'live'],
+    genres: ['spiritual-jazz', 'afro-jazz'], tags: ['live', 'hypnotic', 'raw'],
     desc: 'Two sides, two jams, one evening in August. Mixed straight to a stereo pair.',
-    tracks: [['Side A: Ìmọ́lẹ̀ (Light)', 1104], ['Side B: Harmattan Prayer', 1248]],
+    tracks: [['Side A: Ìmọ́lẹ̀ (Light)', 1104, 'Dm', 96], ['Side B: Harmattan Prayer', 1248, 'Fm', 88]],
   },
   {
     id: 'bureau-des-ombres', artist: 'velvet-bureau', title: 'Bureau des Ombres', year: 2024, type: 'LP',
     hues: [255, 345], style: 1, price: 9, nyp: false, diggers: 58, fresh: 8,
-    tags: ['coldwave', 'minimal synth', 'french'],
+    genres: ['coldwave', 'minimal-synth'], tags: ['night', 'analog', 'melancholic'],
     desc: 'Nine songs for empty offices after hours.',
-    tracks: [['Ombres', 224], ['Fax de minuit', 251], ['Les Néons', 198], ['Ascenseur', 266], ['Dernier métro', 289]],
+    tracks: [['Ombres', 224, 'Am', 118], ['Fax de minuit', 251, 'Em', 124], ['Les Néons', 198, 'Cm', 120], ['Ascenseur', 266, 'Gm', 112], ['Dernier métro', 289, 'Dm', 116]],
   },
   {
     id: 'compost-hymns', artist: 'pale-orchard', title: 'Compost Hymns', year: 2026, type: 'Tape',
     hues: [95, 30], style: 3, price: 6, nyp: true, diggers: 9, fresh: 2,
-    tags: ['freak folk', 'lo-fi', 'porch'],
+    genres: ['freak-folk', 'anti-folk'], tags: ['lo-fi', 'sunlit', 'raw'],
     desc: 'Recorded on the porch over three weekends. Neighbour\'s dog sings backing vocals on track 3.',
-    tracks: [['Hymn for the Bin', 176], ['Worm Gospel', 203], ['Dog on the Chorus', 159], ['Municipal Pick-up', 241]],
+    tracks: [['Hymn for the Bin', 176, 'G', 96], ['Worm Gospel', 203, 'C', 88], ['Dog on the Chorus', 159, 'D', 104], ['Municipal Pick-up', 241, 'Em', 92]],
   },
   {
     id: 'mangwon-sunset', artist: 'ondo', title: 'Mangwon Sunset', year: 2025, type: 'EP',
     hues: [12, 285], style: 2, price: 7, nyp: false, diggers: 64, fresh: 5,
-    tags: ['city pop', 'neo-soul', 'seoul'],
+    genres: ['city-pop', 'neo-soul'], tags: ['sunlit', 'nostalgic', 'lush'],
     desc: 'Five songs for the walk from Mangwon market to the Han river.',
-    tracks: [['망원 (Mangwon)', 233], ['Riverside Drive', 248], ['한강 밤 (Han River Night)', 271], ['Cassette Love', 219], ['Last Bus Home', 256]],
+    tracks: [['망원 (Mangwon)', 233, 'Eb', 104], ['Riverside Drive', 248, 'Bb', 112], ['한강 밤 (Han River Night)', 271, 'Cm', 86], ['Cassette Love', 219, 'Ab', 98], ['Last Bus Home', 256, 'Fm', 82]],
   },
   {
     id: 'niebla-dub', artist: 'cerro-bruma', title: 'Niebla Dub', year: 2023, type: 'LP',
     hues: [170, 340], style: 0, price: 8, nyp: true, diggers: 27, fresh: 10,
-    tags: ['psych cumbia', 'dub', 'tape echo'],
+    genres: ['psych-cumbia', 'dub'], tags: ['hazy', 'analog', 'tape'],
     desc: 'Cumbia rhythms dissolving into fog. Every echo is a real Roland Space Echo, slightly broken.',
-    tracks: [['Cerro Alegre', 296], ['Niebla', 344], ['Ascensor Dub', 318], ['Puerto Sin Barcos', 402]],
+    tracks: [['Cerro Alegre', 296, 'Am', 96], ['Niebla', 344, 'Em', 84], ['Ascensor Dub', 318, 'Dm', 78], ['Puerto Sin Barcos', 402, 'Gm', 92]],
   },
   {
     id: 'organ-for-sailors', artist: 'cerro-bruma', title: 'Órgano para Marineros', year: 2026, type: 'Single',
     hues: [190, 20], style: 2, price: 2, nyp: true, diggers: 6, fresh: 0,
-    tags: ['psych cumbia', 'organ'],
+    genres: ['psych-cumbia', 'chicha'], tags: ['hazy', 'live'],
     desc: 'A new single recorded in the church where our organist plays on Sundays.',
-    tracks: [['Órgano para Marineros', 287], ['Órgano (dub)', 301]],
+    tracks: [['Órgano para Marineros', 287, 'F', 100], ['Órgano (dub)', 301, 'F', 100]],
   },
 ];
 
@@ -161,7 +162,7 @@ const POSTS = [
   },
   {
     id: 'p5', user: 'ama', time: '1d', kind: 'link', about: 'dusk-municipal',
-    link: { title: 'Full 2024 set at Freedom Park (fan recording)', domain: 'archive.org', ico: '◫' },
+    link: { title: 'Full 2024 set at Freedom Park (fan recording)', domain: 'archive.org', ico: 'archive' },
     text: 'Uploaded my soundboard recording of Dusk Municipal at Freedom Park last year, with the band\'s blessing. Linked it on their Rubato page too.',
   },
   {
@@ -187,7 +188,7 @@ const WIKI = {
   'moth-cartography': {
     sections: [
       ['Overview', 'Moth Cartography is the recording name of Tbilisi-based sound recordist <b>Nino Abashidze</b>. The project began in 2019 as a way to "map the city by ear at night" and has since grown into a catalogue of long-form tape pieces.'],
-      ['Sound', 'Pieces usually start from a single field recording (sulphur bath vents, the <a href="#/dig/tag/night">night</a> bus, rehearsing choirs) that is slowed, looped on cassette and layered with a detuned Soviet-era Vermona organ. Often compared to early <a href="#/dig/tag/drone">drone</a> tape labels, though Abashidze cites Georgian polyphony as the bigger influence.'],
+      ['Sound', 'Pieces usually start from a single field recording (sulphur bath vents, the night bus, rehearsing choirs) that is slowed, looped on cassette and layered with a detuned Soviet-era Vermona organ. Often filed under <a href="#/dig/genre/drone">drone</a> and <a href="#/dig/genre/field-recordings">field recordings</a>, though Abashidze cites Georgian polyphony as the bigger influence.'],
       ['Recording locations', 'Abanotubani bath district · Night bus route 61 · A courtyard on Kote Afkhazi street · The choir hall of a school in Sololaki (heard through the wall on "Choir Through a Wall").'],
       ['Trivia', 'Every cassette J-card is hand-stamped with a moth the artist carves from an eraser. The Lantern Tapes series is numbered, but volume 1 was never released.'],
     ],
@@ -201,7 +202,7 @@ function wikiFor(artist) {
   return {
     sections: [
       ['Overview', artist.bio],
-      ['Sound', 'Usually filed under ' + artist.tags.map(t => '<a href="#/dig/tag/' + encodeURIComponent(t) + '">' + t + '</a>').join(', ') + '. This section needs a fan who knows the records well. Press <b>Edit</b> to start it.'],
+      ['Sound', 'Usually filed under ' + artist.genres.map(g => '<a href="#/dig/genre/' + g + '">' + GENRE[g].name + '</a>').join(', ') + '. This section needs a fan who knows the records well. Press <b>Edit</b> to start it.'],
       ['Trivia', 'Nothing here yet.'],
     ],
     facts: [['Active', artist.since + ' – present'], ['Based in', artist.loc], ['Label', artist.label]],
@@ -210,18 +211,18 @@ function wikiFor(artist) {
 }
 
 function linksFor(artist) {
-  const slug = artist.id.replace(/-/g, '');
+  const s = artist.id.replace(/-/g, '');
   const base = [
-    { label: 'Official site', domain: slug + '.com', ico: '◉', kind: 'official' },
-    { label: 'Bandcamp', domain: slug + '.bandcamp.com', ico: '◐', kind: 'official' },
-    { label: 'Instagram', domain: 'instagram.com/' + slug, ico: '◻', kind: 'official' },
-    { label: 'Label page', domain: artist.label.toLowerCase().replace(/[^a-z]/g, '') + '.net', ico: '◈', kind: 'official' },
-    { label: 'Tour dates', domain: 'songkick.com', ico: '◇', kind: 'official' },
+    { label: 'Official site', domain: s + '.com', ico: 'globe', kind: 'official' },
+    { label: 'Bandcamp', domain: s + '.bandcamp.com', ico: 'disc', kind: 'official' },
+    { label: 'Instagram', domain: 'instagram.com/' + s, ico: 'camera', kind: 'official' },
+    { label: 'Label page', domain: (artist.label.toLowerCase().replace(/[^a-z]/g, '') || 'label') + '.net', ico: 'tag', kind: 'official' },
+    { label: 'Tour dates', domain: 'songkick.com', ico: 'calendar', kind: 'official' },
   ];
   const fan = {
-    'moth-cartography': [{ label: 'Interview, Night Map zine #4', domain: 'nightmapzine.org', ico: '◫', kind: 'fan', by: 'rin' }],
-    'dusk-municipal': [{ label: 'Freedom Park 2024 (soundboard)', domain: 'archive.org', ico: '◫', kind: 'fan', by: 'ama' }],
-    'hanami-static': [{ label: 'Flyer scan & café gig photos', domain: 'mika-kissa.jp', ico: '◫', kind: 'fan', by: 'mika' }],
+    'moth-cartography': [{ label: 'Interview, Night Map zine #4', domain: 'nightmapzine.org', ico: 'archive', kind: 'fan', by: 'rin' }],
+    'dusk-municipal': [{ label: 'Freedom Park 2024 (soundboard)', domain: 'archive.org', ico: 'archive', kind: 'fan', by: 'ama' }],
+    'hanami-static': [{ label: 'Flyer scan & café gig photos', domain: 'mika-kissa.jp', ico: 'archive', kind: 'fan', by: 'mika' }],
   }[artist.id] || [];
   return base.concat(fan);
 }
@@ -238,13 +239,7 @@ function merchFor(artist) {
 
 // Fan crates (curated lists)
 const CRATES = [
-  { id: 'c1', title: 'Night-bus listening', by: 'rin', releases: ['sulphur-hours', 'herring-light', 'bureau-des-ombres'], note: 'For the last ride home.' },
-  { id: 'c2', title: 'Tape echo & salt air', by: 'tomas', releases: ['niebla-dub', 'organ-for-sailors', 'compost-hymns'], note: 'Port towns, broken machines.' },
-  { id: 'c3', title: 'Under 20 diggers', by: 'juno', releases: ['tascam-blossom', 'compost-hymns', 'lantern-tapes-vol2'], note: 'Barely anyone has found these yet.' },
+  { id: 'c1', title: 'Night-bus listening', by: 'rin', releases: ['sulphur-hours', 'herring-light', 'bureau-des-ombres'], note: 'For the last ride home.', link: '#/dig/mood/night' },
+  { id: 'c2', title: 'Tape echo & salt air', by: 'tomas', releases: ['niebla-dub', 'organ-for-sailors', 'compost-hymns'], note: 'Port towns, broken machines.', link: '#/dig/genre/dub' },
+  { id: 'c3', title: 'Under 20 diggers', by: 'juno', releases: ['tascam-blossom', 'compost-hymns', 'lantern-tapes-vol2'], note: 'Barely anyone has found these yet.', link: '#/dig' },
 ];
-
-const TAG_GROUPS = {
-  Genre: ['ambient', 'slowcore', 'shoegaze', 'spiritual jazz', 'coldwave', 'freak folk', 'city pop', 'psych cumbia', 'dub', 'dream pop', 'neo-soul'],
-  Texture: ['tape', 'field recordings', 'lo-fi', 'live', 'drone', 'tape echo', 'bedroom', 'organ'],
-  Mood: ['night', 'winter', 'porch'],
-};
