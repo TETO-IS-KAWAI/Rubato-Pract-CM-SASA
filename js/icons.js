@@ -1,0 +1,43 @@
+/* Line icons (24×24, stroke = currentColor). ic('name') returns inline SVG. */
+const ICONS = {
+  settings: '<path d="m9.4 3 .6-1h4l.6 2.3 1.8 1 2.3-.6 2 3.5-1.6 1.7v2.2l1.6 1.7-2 3.5-2.3-.6-1.8 1L14 21h-4l-.6-2.3-1.8-1-2.3.6-2-3.5 1.6-1.7v-2.2L3.3 9.2l2-3.5 2.3.6 1.8-1z"/><circle cx="12" cy="11.8" r="3.1"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V21h-6.5v-6h-5v6H3z"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  feed: '<path d="M4 5.5h16M4 12h16M4 18.5h10"/>',
+  library: '<path d="M4.5 4v16M9.5 4v16M14 4.5l5.5 15.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
+  play: '<path d="M7.5 4.8v14.4L19.5 12z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor" stroke="none"/>',
+  prev: '<path d="M6 5v14" /><path d="M19 5.5v13L8.5 12z" fill="currentColor" stroke="none"/>',
+  next: '<path d="M18 5v14" /><path d="M5 5.5v13L15.5 12z" fill="currentColor" stroke="none"/>',
+  heart: '<path d="M12 20s-7.3-4.5-9.3-8.9C1.3 7.9 3.3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.4 0 5.4 3.4 4 6.6C19.3 15.5 12 20 12 20z"/>',
+  'heart-fill': '<path d="M12 20s-7.3-4.5-9.3-8.9C1.3 7.9 3.3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.4 0 5.4 3.4 4 6.6C19.3 15.5 12 20 12 20z" fill="currentColor"/>',
+  share: '<path d="M12 3.5v11M7.5 8 12 3.5 16.5 8M5 13.5V20h14v-6.5"/>',
+  panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  expand: '<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',
+  shuffle: '<path d="M16 4h4v4M4 19.5 20 4M20 16v4h-4M14.5 14.5 20 20M4 4.5l5 5"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',
+  bookmark: '<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/>',
+  'bookmark-fill': '<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" fill="currentColor"/>',
+  arrow: '<path d="M7 17 17 7M8.5 7H17v8.5"/>',
+  right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+  disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+  camera: '<rect x="3" y="6.5" width="18" height="13.5" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="m8.5 6.5 1.5-2.5h4l1.5 2.5"/>',
+  tag: '<path d="M3.5 12V3.5H12l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.3"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>',
+  bag: '<path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  doc: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+  dna: '<path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12s10 3 10 6M8.5 7h7M8.5 17h7"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',
+};
+
+function ic(name, cls = '') {
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}

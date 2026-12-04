@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rubato</title>
+  <meta name="description" content="Rubato: dig, stream and support independent music." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/glass.css?v=9" />
+  <script>
+    // Apply saved preferences before first paint.
+    (function () {
+      var t, language;
+      try {
+        t = localStorage.getItem('rubato-theme');
+        language = localStorage.getItem('rubato-language');
+      } catch { /* Use browser preferences when storage is unavailable. */ }
+      document.documentElement.lang = ['ko', 'en'].includes(language) ? language
+        : (/^ko(?:-|$)/i.test(navigator.language) ? 'ko' : 'en');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a href="#/dig" class="logo" aria-label="rubato home" data-ui-aria-label="rubato home">
+        <svg viewBox="-1 -1 197 52" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd">
+          <defs>
+            <linearGradient id="rubato-ink" x1="4" y1="45" x2="32" y2="2" gradientUnits="userSpaceOnUse">
+              <stop stop-color="var(--logo-plum)"/>
+              <stop offset=".65" stop-color="var(--logo-rose)"/>
+              <stop offset="1" stop-color="var(--logo-tip)"/>
+            </linearGradient>
+          </defs>
+          <path class="logo-symbol" fill="url(#rubato-ink)" d="M24.94 0.32C29.47 -0.38 33.73 4.35 34.3 9.06C34.59 11.41 33.96 13.75 32.71 15.7C31.51 17.55 29.75 19.04 27.85 20.25C23.88 22.78 19.32 24.09 15.12 26.24C13.02 27.32 11 28.61 9.58 30.5C8.23 32.3 7.42 34.66 7.91 36.75C8.43 38.95 10.37 40.87 12.43 42.02C14.48 43.17 16.64 43.55 19.22 43.73C19.92 43.78 20.65 43.81 21.02 43.58C21.33 43.39 21.4 43.02 21.22 42.59C21.02 42.07 20.48 41.48 20.04 40.97L19.05 39.8C17.66 38.22 15.58 36.44 14.98 34.36C14.36 32.18 15.36 29.67 17.08 28.12C18.79 26.56 21.21 25.94 23.61 25.88C28.31 25.75 32.93 27.75 35.42 31.63C36.69 33.61 37.4 36.09 37.09 38.39C36.78 40.7 35.45 42.84 33.77 44.48C30.4 47.77 25.64 49.08 20.89 49.33C16.15 49.58 11.41 48.77 7.33 46.48C5.3 45.33 3.42 43.81 2.13 41.83C0.89 39.93 0.18 37.6 0.14 35.38C0.07 30.71 2.98 26.49 6.68 23.53C10.29 20.64 14.65 18.96 18.81 17.14C20.94 16.22 23.02 15.26 25.02 13.75C26.01 12.99 26.99 12.1 26.96 11.05C26.94 10.48 26.62 9.86 26.1 9.65C25.68 9.47 25.12 9.57 24.57 9.53C22.18 9.38 20.15 6.55 20.35 4.33C20.54 2.21 22.77 0.65 24.94 0.32Z M23.87 32.87C22.57 33.08 21.33 33.94 20.92 35.05C20.54 36.06 20.85 37.3 21.32 38.44C21.8 39.59 22.43 40.65 23.17 41.55C23.57 42.05 24 42.5 24.53 42.63C24.98 42.75 25.51 42.65 26.01 42.46C28.29 41.58 29.96 38.78 29.39 36.47C28.85 34.26 26.26 32.48 23.87 32.87Z"/>
+          <path d="M47.26 10.92C49.31 10.58 51.37 10.93 53.38 10.95C55.39 10.97 57.36 10.65 59.4 10.69C63.37 10.75 67.64 12.16 69.89 15.23C72.2 18.39 72.39 23.3 70.78 26.96C69.98 28.78 68.73 30.3 66.92 31.5L65.47 32.41C65.1 32.64 64.76 32.88 64.62 33.15C64.29 33.76 64.92 34.53 65.55 35.28C66.87 36.89 68.16 38.46 69.56 39.94C70.29 40.71 71.06 41.46 71.44 42.47C71.78 43.37 71.81 44.48 71.45 45.34C70.68 47.17 68.19 47.91 66.28 47.39C64.48 46.9 63.2 45.28 61.96 43.75C59.41 40.59 56.99 37.77 54.28 34.73C53.54 33.9 52.79 33.07 52.63 32.02C52.48 31.09 52.82 29.98 53.4 29.3C54.57 27.93 56.72 28.24 58.71 27.83C60.81 27.39 62.71 26.16 63.34 24.3C63.96 22.43 63.3 19.95 61.74 18.84C60.18 17.73 57.73 17.99 55.72 17.96L54.15 17.89L52.84 17.9C52.34 17.97 51.95 18.17 51.79 18.56C51.66 18.88 51.67 19.3 51.68 19.73C51.77 23.81 51.57 27.86 51.62 31.92C51.67 35.87 51.96 39.84 51.43 43.76C51.29 44.81 51.08 45.87 50.34 46.56C49.67 47.18 48.57 47.5 47.52 47.55C46.36 47.6 45.28 47.32 44.52 46.65C43.85 46.05 43.43 45.14 43.19 44.21C42.68 42.24 42.93 40.18 43.01 38.15C43.08 36.21 42.99 34.3 42.96 32.38C42.9 28.44 43.1 24.5 42.99 20.53C42.93 18.5 42.78 16.46 43.31 14.48C43.55 13.55 43.95 12.63 44.63 12.02C45.32 11.4 46.28 11.08 47.26 10.92Z"/>
+          <path d="M76.49 20.87C77.74 20.76 79.05 21.42 79.75 22.43C80.45 23.44 80.53 24.8 80.56 26.12C80.6 28.64 80.43 31 80.38 33.49C80.35 34.8 80.36 36.14 80.86 37.32C81.31 38.41 82.18 39.37 83.22 39.81C85.39 40.73 88.3 39.38 89.17 37.13C89.63 35.96 89.54 34.54 89.51 33.24L89.46 29.48C89.36 27 88.94 24.07 90.49 22.29C91.3 21.37 92.64 20.76 93.83 20.95C94.93 21.12 95.9 21.97 96.46 22.95C97.63 25.02 97 27.7 96.9 30.25C96.8 32.9 97.26 35.4 96.82 37.87C96.39 40.24 95.12 42.59 93.34 44.31C89.7 47.81 83.89 48.66 79.35 46.41C77.03 45.27 75.04 43.32 74.02 41.01C73.05 38.8 72.97 36.26 72.94 33.79L72.94 26.42C72.97 25.11 73 23.77 73.65 22.7C74.24 21.72 75.34 20.97 76.49 20.87Z"/>
+          <path d="M101.65 12.16C102.83 11.97 104.12 12.39 104.94 13.16C105.68 13.86 106.03 14.84 106.14 15.93C106.25 17.12 106.07 18.45 106 19.68C105.94 20.81 105.97 21.87 106.5 22.12C107.07 22.4 108.23 21.7 109.39 21.28C110.44 20.89 111.5 20.73 112.57 20.73C114.7 20.73 116.88 21.35 118.71 22.46C122.56 24.79 124.86 29.23 124.94 33.73C125.02 38.11 122.99 42.54 119.48 45.13C115.89 47.78 110.76 48.5 106.62 46.87C102.59 45.28 99.5 41.46 98.65 37.17C98.22 34.98 98.37 32.67 98.42 30.41L98.39 23.71C98.35 21.48 98.33 19.22 98.43 16.95C98.47 15.87 98.54 14.79 99.07 13.91C99.59 13.02 100.58 12.34 101.65 12.16Z M111.24 27.78C108.07 27.95 105.35 31.21 105.48 34.37C105.54 35.95 106.31 37.51 107.53 38.59C108.75 39.66 110.42 40.26 112 40.14C115.14 39.91 117.91 36.84 117.8 33.74C117.75 32.18 116.98 30.62 115.75 29.49C114.52 28.37 112.82 27.69 111.24 27.78Z"/>
+          <path d="M137.85 20.59C141.7 20.22 145.81 21.54 148.5 24.19C151.18 26.84 152.45 30.82 152.47 34.66C152.48 36.57 152.18 38.45 152.23 40.41C152.27 42.36 152.66 44.4 151.61 46C151.09 46.81 150.2 47.51 149.25 47.7C148.3 47.89 147.29 47.57 146.57 46.92C145.86 46.26 145.44 45.28 144.85 45.15C144.33 45.04 143.68 45.61 142.97 46.07C139.76 48.14 135.35 47.96 131.97 46.12C128.59 44.28 126.25 40.79 125.57 37C124.89 33.21 125.86 29.14 128.14 26.07C130.42 23.01 134.01 20.95 137.85 20.59Z M137.95 27.88C136.39 28.14 134.87 29.18 133.9 30.55C132.93 31.92 132.5 33.62 132.78 35.14C133.32 38.1 136.5 40.42 139.54 40.05C141.11 39.86 142.65 38.96 143.65 37.67C144.65 36.37 145.12 34.69 144.88 33.14C144.4 30.02 141.08 27.38 137.95 27.88Z"/>
+          <path d="M156.89 13.78C158.97 13.4 161.21 14.53 161.63 16.54C161.85 17.6 161.56 18.9 161.7 19.89C161.77 20.38 161.95 20.79 162.32 20.9C162.62 20.98 163.04 20.87 163.48 20.81C165.56 20.54 168.07 21.43 168.59 23.2C169.09 24.87 167.79 27.32 165.82 27.64C164.72 27.81 163.42 27.32 162.56 27.55C162.13 27.67 161.81 27.97 161.67 28.42C161.57 28.79 161.58 29.26 161.59 29.71C161.65 31.74 161.73 33.46 161.64 35.48C161.6 36.61 161.5 37.82 161.99 38.66C162.43 39.43 163.34 39.89 164.29 40.15C165.24 40.41 166.24 40.46 166.9 41.1C167.57 41.74 167.91 42.96 167.85 43.96C167.72 46.08 165.79 47.24 163.76 47.58C161.73 47.92 159.61 47.44 157.84 46.4C156.07 45.36 154.65 43.76 153.99 41.89C153.36 40.13 153.4 38.13 153.44 36.17C153.51 32.03 153.52 28.06 153.46 23.99C153.42 21.95 153.37 19.89 153.59 17.86C153.69 16.9 153.85 15.94 154.4 15.21C154.96 14.47 155.91 13.96 156.89 13.78Z"/>
+          <path d="M179.99 20.59C187.07 20.17 194.01 26.37 194.38 33.45C194.57 36.94 193.16 40.64 190.77 43.27C188.38 45.9 185 47.46 181.49 47.67C177.87 47.89 174.1 46.67 171.42 44.25C168.82 41.89 167.23 38.39 167.07 34.9C166.92 31.4 168.19 27.91 170.58 25.26C172.98 22.61 176.5 20.8 179.99 20.59Z M180.66 27.79C178.99 27.81 177.24 28.7 176.05 30.02C174.94 31.26 174.32 32.88 174.39 34.43C174.53 37.53 177.43 40.39 180.57 40.46C182.25 40.5 183.99 39.76 185.2 38.52C186.33 37.35 186.99 35.76 186.97 34.18C186.91 30.92 183.92 27.73 180.66 27.79Z"/>
+        </svg>
+      </a>
+      <div class="topbar-center">
+        <a href="#/dig" class="home-btn" data-nav="dig" aria-label="Dig" data-ui-aria-label="Dig" data-ic="home"></a>
+        <form class="search" id="search-form" role="search">
+          <span class="search-ico" data-ic="search"></span>
+          <input id="search-input" type="search" placeholder="Search artists, releases, genres, places" data-ui-placeholder="Search artists, releases, genres, places" autocomplete="off" />
+        </form>
+      </div>
+      <div class="topbar-right">
+        <div class="language-control">
+          <button type="button" id="language" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+            <span class="language-globe" data-ic="globe" aria-hidden="true"></span>
+            <span id="language-name">English</span><i class="language-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="language-menu" id="language-menu" role="menu" aria-label="Language" data-ui-aria-label="Language" inert>
+            <button type="button" role="menuitemradio" value="en" data-language="en" lang="en" aria-checked="true" tabindex="-1">
+              English<span data-ic="check" aria-hidden="true"></span>
+            </button>
+            <button type="button" role="menuitemradio" value="ko" data-language="ko" lang="ko" aria-checked="false" tabindex="-1">
+              한국어<span data-ic="check" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="theme" aria-label="Toggle theme" data-ui-aria-label="Toggle theme" title="Toggle theme" data-ui-title="Toggle theme" data-ic="theme"></button>
+        <div class="settings-control">
+          <button type="button" class="icon-btn" id="settings" aria-label="Settings" data-ui-aria-label="Settings" title="Settings" data-ui-title="Settings" aria-haspopup="menu" aria-controls="settings-menu" aria-expanded="false" data-ic="settings"></button>
+          <div class="language-menu" id="settings-menu" role="menu" aria-label="Settings" data-ui-aria-label="Settings" inert>
+            <div id="catalog-label" data-ui="Music catalog">Music catalog</div>
+            <button type="button" role="menuitemradio" value="published" aria-checked="true" tabindex="-1">
+              <b>Real<small data-ui="Official releases">Official releases</small></b><span data-ic="check" aria-hidden="true"></span>
+            </button>
+            <button type="button" role="menuitemradio" value="demo" aria-checked="false" tabindex="-1">
+              <b>Demo<small data-ui="AI-generated artists and records">AI-generated artists and records</small></b><span data-ic="check" aria-hidden="true"></span>
+            </button>
+            <button type="button" role="menuitem" tabindex="-1" data-action="reset-data"><b data-ui="Clear history">Clear history</b></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <nav class="nav panel" aria-label="Main" data-ui-aria-label="Main" data-selection="sidebar">
+        <a href="#/dig" data-nav="dig"><span data-ic="compass"></span><span class="nav-label" data-ui="Dig">Dig</span></a>
+        <a href="#/feed" data-nav="feed"><span data-ic="feed"></span><span class="nav-label" data-ui="Feed">Feed</span></a>
+        <a href="#/crate" data-nav="crate"><span data-ic="library"></span><span class="nav-label" data-ui="Your crate">Your crate</span></a>
+      </nav>
+      <div class="lib panel" id="side-lib"></div>
+    </aside>
+
+    <main class="main panel" id="main">
+      <div id="view" class="view"></div>
+    </main>
+
+    <aside class="np panel" id="np" aria-label="Now playing" data-ui-aria-label="Now playing"></aside>
+
+    <footer class="player" id="player"></footer>
+
+    <nav class="tabbar" aria-label="Main mobile" data-ui-aria-label="Main mobile" data-selection="mobile">
+      <a href="#/dig" data-nav="dig"><span data-ic="compass"></span><span data-ui="Dig">Dig</span></a>
+      <a href="#/feed" data-nav="feed"><span data-ic="feed"></span><span data-ui="Feed">Feed</span></a>
+      <a href="#/crate" data-nav="crate"><span data-ic="library"></span><span data-ui="Crate">Crate</span></a>
+    </nav>
+  </div>
+
+  <dialog id="library-dialog" aria-labelledby="library-dialog-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js?v=8"></script>
+  <script src="js/genres.js?v=9"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/generate.js?v=8"></script>
+  <script src="js/tracks.js?v=7"></script>
+  <script src="js/published.js?v=4"></script>
+  <script src="js/locale.js?v=8"></script>
+  <script src="js/interactions.js?v=3"></script>
+  <script src="js/cover-art.js?v=1"></script>
+  <script src="js/recommendations.js?v=1"></script>
+  <script src="js/app.js?v=17"></script>
+  <script>document.querySelectorAll('[data-ic]').forEach(function (n) { n.innerHTML = ic(n.dataset.ic); });</script>
+</body>
+</html>
