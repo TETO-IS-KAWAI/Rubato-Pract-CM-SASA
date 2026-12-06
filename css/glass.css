@@ -378,15 +378,12 @@ html:lang(ko) {
 .playlist-head { margin-bottom: 18px; }
 .playlist-head h1 { margin-top: 12px; }
 .playlist-track { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 4px; align-items: center; border-bottom: 1px solid var(--line); }
-.avatar.photo::after { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   #library-dialog[open] { animation: library-open .18s var(--ease-out); }
   @keyframes library-open { from { opacity: .3; transform: translateY(6px) scale(.985); } }
 }
 
 .artist-card-art { overflow: hidden; }
-.portrait-banner { position: absolute; left: 0; width: 100%; top: 49%; aspect-ratio: 1; transform: translateY(-44%); }
-.artist-card-art:has(.portrait-banner)::after { opacity: 1; background: linear-gradient(160deg, rgb(0 0 0 / .4), transparent 50%); mix-blend-mode: normal; }
 
 .recommendations { margin-block: 28px; }
 .recommendations .section-head { align-items: center; flex-wrap: wrap; gap: 10px; }
