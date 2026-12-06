@@ -65,7 +65,7 @@
   const isNow = (r, i) => state.player.rid === r.id && (i == null || state.player.idx === i);
 
   // ---------------------------------------------------------------------------
-  // Release artwork and artist portraits
+  // Release artwork and artist avatars (generated gradients)
   // ---------------------------------------------------------------------------
   function artBg(hues, style) {
     const [a, b] = hues;
@@ -77,43 +77,11 @@
     }
   }
 
-  // Browsers can produce different fixtures from the demo generator's seeded sort.
-  // Keep known releases on their original tile and use vacant tiles for other IDs.
-  const releaseSleeves = new Map(sleeveSlots);
-  const occupied = new Set(RELEASES.map(r => sleeveSlots.get(r.id)));
-  let nextSleeve = 0;
-  for (const r of RELEASES) {
-    if (releaseSleeves.has(r.id)) continue;
-    while (occupied.has(nextSleeve)) nextSleeve++;
-    const capacity = 36 * Math.ceil(sleeveSlots.size / 36);
-    releaseSleeves.set(r.id, nextSleeve++ % capacity);
-  }
-  const cover = (r, label = true) => {
-    const slot = releaseSleeves.get(r.id);
-    let background = artBg(r.hues, r.style);
-    if (slot !== undefined) {
-      const sheet = Math.floor(slot / 36) + 1;
-      const col = slot % 6, row = Math.floor(slot / 6) % 6;
-      background = `url("images/covers/sleeves-${sheet}.webp") ${col * 20}% ${row * 20}% / 600% 600% no-repeat, ${background}`;
-    }
-    return `<div class="cover" style='background:${background}'>
-      ${label ? `<span class="cover-label">${esc(ui(r.type))} · ${r.year}</span>` : ''}</div>`;
-  };
+  const cover = (r, label = true) =>
+    `<div class="cover" style="background:${artBg(r.hues, r.style)}">${label ? `<span class="cover-label">${esc(ui(r.type))} · ${r.year}</span>` : ''}</div>`;
 
-  // The four local contact sheets each contain a 6×6 grid of fictional artists.
-  const demoPortraits = new Map(ARTISTS.map((artist, index) => [artist, index % 144]));
-  function portraitStyle(artist) {
-    const index = demoPortraits.get(artist);
-    if (index === undefined) return '';
-    const sheet = 'abcd'[Math.floor(index / 36)];
-    const tile = index % 36;
-    return `background-image:url('images/artists/${sheet}.webp');background-size:600% 600%;background-position:${(tile % 6) * 20}% ${Math.floor(tile / 6) * 20}%;`;
-  }
-  function avatar(who, cls = '') {
-    const photo = portraitStyle(who);
-    if (photo) return `<div class="avatar photo ${cls}" style="${photo}" aria-hidden="true"></div>`;
-    return `<div class="avatar ${cls}" style="background:${artBg(who.hues, 0)}">${esc(who.initials)}</div>`;
-  }
+  const avatar = (who, cls = '') =>
+    `<div class="avatar ${cls}" style="background:${artBg(who.hues, 0)}">${esc(who.initials)}</div>`;
 
   // ---------------------------------------------------------------------------
   // Dig trail: every artist / genre you move through is breadcrumbed
@@ -902,7 +870,7 @@
     const following = state.following.has(a.id);
     return `
       <div class="artist-card">
-        <a class="artist-card-art" href="#/artist/${a.id}" style="background:${artBg(a.hues, 0)}"><i class="portrait-banner" aria-hidden="true" style="${portraitStyle(a)}"></i><span>${ui("About the artist")}</span></a>
+        <a class="artist-card-art" href="#/artist/${a.id}" style="background:${artBg(a.hues, 0)}"><span>${ui("About the artist")}</span></a>
         <div class="artist-card-body">
           <div class="artist-card-head">
             <a href="#/artist/${a.id}"><b>${esc(a.name)}</b>${a.verified ? ` <span class="verified-dot" title="${ui("Verified artist")}">${ic('check')}</span>` : ''}</a>
