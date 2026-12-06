@@ -105,9 +105,8 @@ input, textarea, select { font: inherit; color: inherit; }
   grid-column: 1 / -1; grid-row: 1;
   display: grid; grid-template-columns: var(--side-w) 1fr auto; align-items: center; gap: var(--gap);
 }
-.logo { display: inline-flex; align-items: baseline; gap: 2px; padding-left: 12px; justify-self: start; }
-.logo-word { font-size: 24px; font-weight: 800; letter-spacing: -0.05em; }
-.logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; padding-left: 12px; justify-self: start; color: var(--text); }
+.logo svg { display: block; width: 126px; height: auto; }
 .topbar-center { display: flex; align-items: center; gap: 8px; justify-content: center; }
 .topbar-right { display: flex; justify-content: flex-end; padding-right: 4px; }
 .home-btn {
